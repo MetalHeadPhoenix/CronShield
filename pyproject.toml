@@ -1,0 +1,23 @@
+[project]
+name = "python-cronshield"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Your Name",email = "you@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi (>=0.129.2,<0.130.0)",
+    "uvicorn (>=0.41.0,<0.42.0)",
+    "apscheduler (>=3.11.2,<4.0.0)",
+    "pyyaml (>=6.0.3,<7.0.0)",
+    "jinja2 (>=3.1.6,<4.0.0)",
+    "six (>=1.17.0,<2.0.0)",
+    "sqlalchemy (>=2.0.46,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Backup Jobs</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+      }
+      .ok {
+        color: green;
+        font-weight: bold;
+      }
+      .fail {
+        color: red;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Job Status Dashboard</h2>
+
+    <table>
+      <tr>
+        <th>Job</th>
+        <th>Start Time</th>
+        <th>Status</th>
+        <th>End Time</th>
+      </tr>
+      {% for log in logs %}
+      <tr>
+        <td>{{ log.job_id }}</td>
+        <td>{{ log.start_time }}</td>
+        <td>{{ log.status }}</td>
+        <td>{{ log.end_time }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h2>Jobs list</h2>
+    <table>
+      <tr>
+        <th>Job Name</th>
+        <th>script path</th>
+        <th>Cron time</th>
+      </tr>
+
+      {% for job in jobs %}
+      <tr>
+        <td>{{ job.kwargs.get("job_id")}}</td>
+        <td>{{ job.kwargs.get("script_name") }}</td>
+        <td>{{ job.trigger }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

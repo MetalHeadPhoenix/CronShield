@@ -1,0 +1,8 @@
+jobs:
+  - id: helloworld
+    func: tasks:run_script
+    trigger: interval
+    seconds: 3600
+    kwargs:
+      job_id: helloworld
+      script_name: "helloworld.sh"
