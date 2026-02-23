@@ -38,7 +38,8 @@ CronShield is a Python-based cron job scheduler with a web interface. It allows 
 
 ## Configuration
 
-Jobs are configured in `config.yaml`. Each job specifies the script to run, trigger type, and parameters.
+Jobs are configured in `config.yaml`. Each job specifies the script to run, trigger type, and parameters. 
+You can rename example.config.yaml and fill fields according to sample file.
 
 Example `config.yaml`:
 ```yaml
