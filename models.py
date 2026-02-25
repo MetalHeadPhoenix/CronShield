@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, Integer, String, DateTime, Text
 from sqlalchemy import desc
 from database import Base
 from datetime import datetime
@@ -10,6 +10,7 @@ class JobLog(Base):
     status = Column(String, default="pending")
     start_time = Column(DateTime, default=datetime.utcnow)
     end_time = Column(DateTime)
+    result = Column(Text)
 
     @classmethod
     def get_last_20(cls, db):
@@ -18,4 +19,12 @@ class JobLog(Base):
             .order_by(desc(cls.id))
             .limit(20)
             .all()
+        )
+    
+    @classmethod
+    def get_log_by_id(cls, db, log_id):
+        return (
+            db.query(cls)
+            .filter(cls.id == log_id)
+            .first()
         )

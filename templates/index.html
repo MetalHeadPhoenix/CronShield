@@ -36,6 +36,7 @@
         <th>Start Time</th>
         <th>Status</th>
         <th>End Time</th>
+        <th>Result</th>
       </tr>
       {% for log in logs %}
       <tr>
@@ -43,6 +44,9 @@
         <td>{{ log.start_time }}</td>
         <td>{{ log.status }}</td>
         <td>{{ log.end_time }}</td>
+        <td>
+          <a href="/download-log/{{ log.id }}">⬇ Download</a>
+        </td>
       </tr>
       {% endfor %}
     </table>

@@ -9,8 +9,8 @@ from database import SessionLocal
 def run_script(script_name: str, job_id: str):
     script_path = Path(__file__).parent.resolve() / "scripts" / script_name
     session = SessionLocal()
-    job_run = JobLog(job_id=job_id, status="running", start_time=datetime.utcnow())
-    session.add(job_run)
+    job_log = JobLog(job_id=job_id, status="running", start_time=datetime.utcnow())
+    session.add(job_log)
     session.commit()
     
     try:
@@ -22,16 +22,18 @@ def run_script(script_name: str, job_id: str):
         )
         print(f"[OK] {script_path}")
         print(result.stdout)
-        job_run.status = "finished"
+        job_log.status = "finished"
+        job_log.result = result.stdout
         
     except subprocess.CalledProcessError as e:
         print(f"[FAIL] {script_path}")
         print(e.stderr)
-        job_run.status = "failed"
+        job_log.status = "failed"
+        job_log.result = e.stderr
         
     finally:
-        job_run.end_time = datetime.utcnow()
-        session.add(job_run)
+        job_log.end_time = datetime.utcnow()
+        session.add(job_log)
         session.commit()
         session.close()
 
